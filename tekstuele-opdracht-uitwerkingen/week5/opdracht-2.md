@@ -1,3 +1,17 @@
+# Opdracht
+
+Neem onderstaande tabel over in `docs/azure-deployment.md` en vul de tabel met de roltoewijzingen die jij hebt
+ingericht. Beschrijf per roltoewijzing waarvoor deze nodig is, op welke Azure-resource de rol geldt en waarom je voor
+deze rechten en scope hebt gekozen. Voeg indien nodig rijen toe.
+
+| Identiteit                                    | Doel | Azure-rol | Scope | Waarom is deze rol nodig? |
+|-----------------------------------------------|------|-----------|-------|---------------------------|
+| `id-github-dotnovi`                           | ...  | ...       | ...   | ...                       |
+| `id-github-dotnovi`                           | ...  | ...       | ...   | ...                       |
+| System-assigned identity van `ca-dotnovi-lab` | ...  | ...       | ...   | ...                       |
+
+# Uitwerking
+
 | Identiteit                              | Doel                                                                                                                                                      | Azure-rol                  | Scope                                | Waarom is deze rol nodig?                                                                                                                                                 |
 |-----------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------|--------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `mid-github-novi`                       | Toestaan dat GitHub Actions tijdens deployments Docker images naar de private Azure Container Registry mag publishen.                                     | AcrPush                    | `acrnovi` (Azure Container Registry) | Om het publiceren van Docker images toe te staan.                                                                                                                         |
