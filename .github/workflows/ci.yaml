@@ -89,12 +89,13 @@ jobs:
         run: |
           echo "Listing Docker images for debugging purposes:"
           docker images
-          docker build -t ${{ env.ACR_NAME }}.azurecr.io/dotnovi:v2 .
+          docker build -t ${{ env.ACR_NAME }}.azurecr.io/dotnovi:${{ github.sha }} .
       - name: Publish Docker image to Azure Container Registry
-        run: docker push ${{ env.ACR_NAME }}.azurecr.io/dotnovi:v2
+        run: docker push ${{ env.ACR_NAME }}.azurecr.io/dotnovi:${{ github.sha }}
       - name: Deploy to Azure Container App
         run: |
           az containerapp update \
           --resource-group rg-novi \
           --name ca-dotnovi \
-          --image ${{ env.ACR_NAME }}.azurecr.io/dotnovi:v2
+          --image ${{ env.ACR_NAME }}.azurecr.io/dotnovi:${{ github.sha }} \
+          --set-env-vars APP_COMMIT_SHA="${{ github.sha }}"
