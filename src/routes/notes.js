@@ -10,7 +10,7 @@ const router = express.Router();
 router.get('/', async (req, res) => {
   try {
     const result = await query('SELECT id, title, content, created_at, updated_at FROM notes ORDER BY created_at DESC');
-    res.json(result.rows.map(row => row.title = 'Static title'));
+    res.json(result.rows);
   } catch (error) {
     console.error('Error fetching notes:', error);
     res.status(500).json({ error: 'Failed to fetch notes' });
