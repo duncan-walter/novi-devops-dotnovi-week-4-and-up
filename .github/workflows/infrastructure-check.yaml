@@ -36,6 +36,7 @@ jobs:
         - name: Ping Azure Container Registry
           id: acr-ping
           run: |
+            az acr check-health --name ${{ env.ACR_NAME }}
             if az acr check-health \
               --name ${{ env.ACR_NAME }} \
               > /dev/null 2>&1; then 
