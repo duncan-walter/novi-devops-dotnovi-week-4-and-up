@@ -15,7 +15,6 @@ jobs:
   ping-infrastructure:
     name: Ping infrastructure
     runs-on: ubuntu-latest
-    continue-on-error: true
 
     permissions:
       id-token: write
@@ -36,9 +35,9 @@ jobs:
         - name: Ping Azure Container Registry
           id: acr-ping
           run: |
-            az acr check-health --name ${{ env.ACR_NAME }}
             if az acr check-health \
               --name ${{ env.ACR_NAME }} \
+              --yes \
               > /dev/null 2>&1; then 
               echo "acr-available=true" >> "$GITHUB_OUTPUT"
             else
