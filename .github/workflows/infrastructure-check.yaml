@@ -39,19 +39,19 @@ jobs:
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
               --name ${{ env.ACR_NAME }} \
               > /dev/null 2>&1; then 
-              echo "acr-available=true" >> "GITHUB_OUTPUT"
+              echo "acr-available=true" >> "$GITHUB_OUTPUT"
             else
-              echo "acr-available=false" >> "GITHUB_OUTPUT"
+              echo "acr-available=false" >> "$GITHUB_OUTPUT"
             fi
         - name: Ping Container App
           run: |
-            if az containerapp connection list \
+            if az containerapp show \
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
               --name ${{ env.CA_NAME }} \
               > /dev/null 2>&1; then
-              echo "ca-available=true" >> "GITHUB_OUTPUT"
+              echo "ca-available=true" >> "$GITHUB_OUTPUT"
             else
-              echo "ca-available=false" >> "GITHUB_OUTPUT"
+              echo "ca-available=false" >> "$GITHUB_OUTPUT"
             fi
         - name: Ping Container App Environment
           run: |
@@ -59,9 +59,9 @@ jobs:
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
               --name ${{ env.CAE_NAME }} \
               > /dev/null 2>&1; then
-              echo "cae-available=true" >> "GITHUB_OUTPUT"
+              echo "cae-available=true" >> "$GITHUB_OUTPUT"
             else
-              echo "cae-available=false" >> "GITHUB_OUTPUT"
+              echo "cae-available=false" >> "$GITHUB_OUTPUT"
             fi
 
   summarize-pings:
