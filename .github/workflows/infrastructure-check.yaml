@@ -16,6 +16,9 @@ jobs:
     name: Ping infrastructure
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write
+
     outputs:
       acr-available: ${{ steps.runner.outputs.acr-available }}
       ca-available: ${{ steps.runner.outputs.ca-available }}
