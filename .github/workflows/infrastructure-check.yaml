@@ -37,7 +37,6 @@ jobs:
           id: acr-ping
           run: |
             if az acr check-health \
-              --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
               --name ${{ env.ACR_NAME }} \
               > /dev/null 2>&1; then 
               echo "acr-available=true" >> "$GITHUB_OUTPUT"
