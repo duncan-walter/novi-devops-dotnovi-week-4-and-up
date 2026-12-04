@@ -78,12 +78,10 @@ jobs:
           echo -e "Azure Container App is ${{ needs.ping-infrastructure.outputs.ca-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
           echo -e "Azure Container App Environment is ${{ needs.ping-infrastructure.outputs.cae-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
       - name: Fail based on availability
+        if: |
+          needs.ping-infrastructure.outputs.acr-available != 'true' ||
+          needs.ping-infrastructure.outputs.ca-available != 'true' ||
+          needs.ping-infrastructure.outputs.cae-available != 'true'
         run: |
-          if [[ \
-              ${{ needs.ping-infrastructure.outputs.acr-available }} != "true" || \ 
-              ${{ needs.ping-infrastructure.outputs.ca-available }} != "true" || \
-              ${{ needs.ping-infrastructure.outputs.cae-available }} != "true" \
-          ]]; then
-            echo "Not all required infrastructure resources are available."
-            exit 1
-          fi
+          echo "Not all required infrastructure resources are available."
+          exit 1
