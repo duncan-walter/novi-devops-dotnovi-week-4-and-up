@@ -21,9 +21,9 @@ jobs:
       id-token: write
 
     outputs:
-      acr-available: ${{ steps.runner.outputs.acr-available }}
-      ca-available: ${{ steps.runner.outputs.ca-available }}
-      cae-available: ${{ steps.runner.outputs.cae-available }}
+      acr-available: ${{ steps.acr-ping.outputs.acr-available }}
+      ca-available: ${{ steps.ca-ping.outputs.ca-available }}
+      cae-available: ${{ steps.cae-ping.outputs.cae-available }}
 
     steps:
       - name: Login to Azure
@@ -34,6 +34,7 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
       - parallel:
         - name: Ping Azure Container Registry
+          id: acr-ping
           run: |
             if az acr check-health \
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
@@ -44,6 +45,7 @@ jobs:
               echo "acr-available=false" >> "$GITHUB_OUTPUT"
             fi
         - name: Ping Container App
+          id: ca-ping
           run: |
             if az containerapp show \
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
@@ -54,6 +56,7 @@ jobs:
               echo "ca-available=false" >> "$GITHUB_OUTPUT"
             fi
         - name: Ping Container App Environment
+          id: cae-ping
           run: |
             if az containerapp env show \
               --resource-group ${{ env.RESOURCE_GROUP_NAME }} \
