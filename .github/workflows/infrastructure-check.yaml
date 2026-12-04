@@ -74,9 +74,9 @@ jobs:
     steps:
       - name: Show results
         run: |
-          echo "Azure Container Registry is ${{ needs.ping-infrastructure.outputs.acr-available == 'true' && 'available' || 'unavailable' }}"
-          echo "Azure Container App is ${{ needs.ping-infrastructure.outputs.ca-available == 'true' && 'available' || 'unavailable' }}"
-          echo "Azure Container App Environment is ${{ needs.ping-infrastructure.outputs.cae-available == 'true' && 'available' || 'unavailable' }}"
+          echo -e "Azure Container Registry is ${{ needs.ping-infrastructure.outputs.acr-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
+          echo -e "Azure Container App is ${{ needs.ping-infrastructure.outputs.ca-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
+          echo -e "Azure Container App Environment is ${{ needs.ping-infrastructure.outputs.cae-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
       - name: Fail based on availability
         run: |
           if [[
