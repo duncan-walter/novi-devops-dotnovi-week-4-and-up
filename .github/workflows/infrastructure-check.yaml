@@ -1,3 +1,4 @@
+# This workflow exists to alert me when the infrastructure exists to prevent unexpected costs from stray cloud services.
 name: Check if infrastructure exists
 
 env:
@@ -9,7 +10,7 @@ env:
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "0 1 * * *"
 
 jobs:
   ping-infrastructure:
@@ -77,11 +78,13 @@ jobs:
           echo -e "Azure Container Registry is ${{ needs.ping-infrastructure.outputs.acr-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
           echo -e "Azure Container App is ${{ needs.ping-infrastructure.outputs.ca-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
           echo -e "Azure Container App Environment is ${{ needs.ping-infrastructure.outputs.cae-available == 'true' && '\033[32mavailable\033[0m' || '\033[31munavailable\033[0m' }}"
+      # 
       - name: Fail based on availability
         if: |
-          needs.ping-infrastructure.outputs.acr-available != 'true' ||
-          needs.ping-infrastructure.outputs.ca-available != 'true' ||
-          needs.ping-infrastructure.outputs.cae-available != 'true'
+          needs.ping-infrastructure.outputs.acr-available == 'true' ||
+          needs.ping-infrastructure.outputs.ca-available == 'true' ||
+          needs.ping-infrastructure.outputs.cae-available == 'true'
         run: |
-          echo "Not all required infrastructure resources are available."
+          echo "Some infrastructure components still exist."
+          echo "Check the results from the previous step and consider if they should be removed to avoid unexpected cloud services costs."
           exit 1
